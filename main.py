@@ -277,7 +277,9 @@ def exibir_menu_edicao():
     print("3 - Editar descrição da receita")
     print("4 - Editar descrição da despesa")
     print("5 - Editar categoria de despesa")
-    print("6 - Voltar ao menu principal")
+    print("6 - Editar data da receita")
+    print("7 - Editar data da despesa")
+    print("8 - Voltar ao menu principal")
 
 def menu_edicao():
     while True:
@@ -295,6 +297,10 @@ def menu_edicao():
         elif opcao == "5":
             editar_categoria(despesas, "despesas.json")
         elif opcao == "6":
+            editar_data(receitas, "receitas.json", "Receita")
+        elif opcao == "7":
+            editar_data(despesas, "despesas.json", "Despesa")
+        elif opcao == "8":
             print("Voltando ao menu principal...")
             break
         else:
@@ -399,9 +405,9 @@ def relatorio_mensal():
 
     print("========== RESUMO MENSAL ==========")
 
-    print(f"Total de receitas: {total_receitas}")
-    print(f"Total de despesas: {total_despesas}")
-    print(f"Saldo mensal: {saldo_mensal}")
+    print(f"Total de receitas: {total_receitas:.2f}")
+    print(f"Total de despesas: {total_despesas:.2f}")
+    print(f"Saldo mensal: {saldo_mensal:.2f}")
 
 def validar_data():
     while True:
@@ -412,15 +418,45 @@ def validar_data():
 
             data_atual = datetime.now().date()
 
-            if data_convertida.date > data_atual:
-                print("Erro! Digite uma data antes do dia atual.")
+            if data_convertida.year < 1900:
+                print("Erro! Digite uma data a partir de 1900.")
+
+            elif data_convertida.date() > data_atual:
+                print("Erro! Não é permitido inserir datas futuras.")
+
             else:
                 data_formatada = data_convertida.strftime("%d/%m/%Y")
-
                 return data_formatada
 
         except ValueError:
             print("Erro! Digite uma data válida")
+
+def editar_data(dados, nome_arquivo, tipo):
+    if not dados:
+        print(f"Nenhuma {tipo.lower()} cadastrada.")
+        return
+    
+    for indice, item in enumerate(dados, start=1):
+        data = item.get("data", "Não informada")
+
+        print(f"{indice} - {item['descricao']} | R$ {item['valor']:.2f} | Data: {data}")
+
+    try:
+        opcao = int(input(f"Digite o número da {tipo.lower()} que deseja editar: "))
+
+        if 1 <= opcao <= len(dados):
+
+            nova_data = validar_data()
+
+            dados[opcao - 1]['data'] = nova_data
+            salvar_dados(nome_arquivo, dados)
+            print("Data editada com sucesso!")
+
+        else:
+            print("Data não encontrada.")
+
+    except ValueError:
+        print("Erro! Digite uma data válida!")
 
 def exibir_menu():  
     print("========== CONTROLE FINANCEIRO ==========")
