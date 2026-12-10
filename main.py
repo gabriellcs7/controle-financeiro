@@ -410,9 +410,14 @@ def validar_data():
 
             data_convertida = datetime.strptime(data, "%d/%m/%Y")
 
-            data_formatada = data_convertida.strftime("%d/%m/%Y")
+            data_atual = datetime.now().date()
 
-            return data_formatada
+            if data_convertida.date > data_atual:
+                print("Erro! Digite uma data antes do dia atual.")
+            else:
+                data_formatada = data_convertida.strftime("%d/%m/%Y")
+
+                return data_formatada
 
         except ValueError:
             print("Erro! Digite uma data válida")
