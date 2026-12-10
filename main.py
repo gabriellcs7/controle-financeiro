@@ -403,6 +403,20 @@ def relatorio_mensal():
     print(f"Total de despesas: {total_despesas}")
     print(f"Saldo mensal: {saldo_mensal}")
 
+def validar_data():
+    while True:
+        try:
+            data = input("Digite a data (DD/MM/AAAA): ")
+
+            data_convertida = datetime.strptime(data, "%d/%m/%Y")
+
+            data_formatada = data_convertida.strftime("%d/%m/%Y")
+
+            return data_formatada
+
+        except ValueError:
+            print("Erro! Digite uma data válida")
+
 def exibir_menu():  
     print("========== CONTROLE FINANCEIRO ==========")
     print("1 - Registrar receita")
